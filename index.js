@@ -2,7 +2,6 @@
 
 import {
   createConnection,
-  InitializeResult,
   TextDocumentSyncKind,
   TextDocuments,
 } from "vscode-languageserver/node.js";
