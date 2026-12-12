@@ -9,10 +9,10 @@ import { TextDocument } from "vscode-languageserver-textdocument";
 
 const connection = createConnection();
 
-const documents: TextDocuments<TextDocument> = new TextDocuments(TextDocument);
+const documents = new TextDocuments(TextDocument);
 
 connection.onInitialize(() => {
-  const result: InitializeResult = {
+  const result = {
     capabilities: {
       textDocumentSync: TextDocumentSyncKind.Incremental,
       completionProvider: {
@@ -47,8 +47,6 @@ connection.onCompletion((params) => {
   };
 });
 
-// Make the text document manager listen on the connection
-// for open, change and close text document events
 documents.listen(connection);
 
 // Listen on the connection
